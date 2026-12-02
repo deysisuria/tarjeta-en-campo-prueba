@@ -488,7 +488,7 @@ function render(){var app=document.getElementById("app");
    '<div class="alert warn"><strong>Versión de prueba.</strong> Use datos inventados, no de clientes reales.</div>'+
    '<div class="alert info">Las evaluaciones no se guardan en ningún servidor. Al terminar, descargue la hoja en este dispositivo para imprimirla en la agencia. El dictado por voz usa el servicio de voz del teléfono (Google o Apple), que procesa el audio por internet. El mapa de la ubicación del negocio se descarga de OpenStreetMap, también por internet.</div>'+
    '<button class="btn1" id="new">Nueva evaluación</button>'+'<button class="btn2" id="demo">Evaluación con datos de ejemplo</button>'+'<button class="btn2" id="review">Revisar pantallas sin llenar</button>'+(dr&&dr.d&&Object.keys(dr.d).length?'<button class="btn2" id="resume">Continuar evaluación sin terminar</button>':"")+
-   '<p class="help" style="text-align:center;margin-top:auto;padding-top:24px">Deysi Arévalo de Suria<br>Caja de Crédito de Zacatecoluca</p></main>';
+   '<p class="help" style="text-align:center;margin-top:auto;padding-top:24px">Deysi Arévalo de Suria</p></main>';
   return;}
  if(S.view==="done"){var hasSol=current&&current.r.sug.ok,dl=S.dl||{};
   function mk(id,lbl,on,pri){return '<button class="'+(pri?"btn1":"btn2")+'" id="'+id+'">'+(on?"✓ ":"")+esc(lbl)+'</button>';}
