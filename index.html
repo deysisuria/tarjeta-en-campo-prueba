@@ -110,9 +110,9 @@ var PERFILES={"Microempresario":0.60,"Profesional independiente":0.60,"Asalariad
 // Tabla de productos por ingreso (Calculadora de ingresos); tasa = tasa máxima anual del producto
 var PRODUCTOS=[{p:"Clásica 1",c:"clasica",min:300,lmin:300,lmax:1500,mult:1.0,tasa:0.4999},{p:"Clásica 2",c:"clasica",min:500,lmin:600,lmax:1500,mult:1.2,tasa:0.44},{p:"Clásica 3",c:"clasica",min:750,lmin:1100,lmax:2000,mult:1.5,tasa:0.4299},{p:"Oro",c:"oro",min:800,lmin:1200,lmax:3900,mult:1.5,tasa:0.359},{p:"Platinum",c:"platinum",min:2000,lmin:4000,lmax:8900,mult:2.5,tasa:0.30},{p:"Infinite",c:"infinite",min:3500,lmin:9000,lmax:15000,mult:3.0,tasa:0.2499},{p:"Infinite",c:"infinite",min:5000,lmin:15100,lmax:25000,mult:3.3,tasa:0.2499},{p:"Infinite",c:"infinite",min:10000,lmin:4000,lmax:30000,mult:4.0,tasa:0.2499}];
 var JOVEN={p:"Joven",c:"joven",min:500,max:999.99,lmin:500,lmax:1500,mult:1.5,tasa:0.4299};
-var STEPS=["Cliente","Ventas del negocio","Hogar","Cuotas","Resultado","Entrevista","Ubicación y fotos","Solicitante","Domicilio","Negocio","Empleo y cónyuge","Crédito y tarjeta","Referencias","Prevención y firma"];
+var STEPS=["Cliente","Ventas del negocio","Hogar","Entrevista","Ubicación y fotos","Solicitante","Domicilio","Negocio","Empleo y cónyuge","Crédito y tarjeta","Referencias","Prevención y firma"];
 var LAST=STEPS.length-1;
-var TITLES=["Datos del cliente","Ventas del negocio","Gastos e ingresos del hogar","Cuotas de otros créditos","Resultado de la evaluación","Entrevista al cliente","Ubicación y fotos del negocio","Solicitud: datos del solicitante","Solicitud: domicilio y contacto","Solicitud: actividad económica","Solicitud: empleo y cónyuge","Solicitud: crédito y tarjeta","Solicitud: referencias","Solicitud: prevención y declaración"];
+var TITLES=["Datos del cliente","Ventas del negocio","Gastos e ingresos del hogar","Entrevista al cliente","Ubicación y fotos del negocio","Solicitud: datos del solicitante","Solicitud: domicilio y contacto","Solicitud: actividad económica","Solicitud: empleo y cónyuge","Solicitud: crédito y tarjeta","Solicitud: referencias","Solicitud: prevención y declaración"];
 var PHOTO_LABELS={fExt:"Panorámica exterior (con negocios vecinos)",fInt:"Panorámica interior del negocio",fMer1:"Mercadería 1",fMer2:"Mercadería 2"};
 var RUBROS=[["gAli","Alimentación"],["gViv","Vivienda y servicios (alquiler, luz, agua)"],["gEst","Estudios"],["gTra","Transporte y salud"]];
 var TIPOS_CUOTA=["Tarjeta de crédito","Préstamo personal","Préstamo de negocio","Hipotecario","Casa comercial","Otro"];
@@ -194,7 +194,7 @@ function grp(t){return '<h2 class="grp">'+esc(t)+'</h2>';}
 function calcBox(rows){return '<div class="calc" id="calcBox">'+rows.map(function(x){return '<div class="r'+(x[2]?" "+x[2]:"")+'"><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>';}).join("")+'</div>';}
 // ---------- pasos ----------
 function step1(){return fText("nombre","Nombre completo del cliente")+row(fText("dui","DUI",{mode:"numeric",ph:"00000000-0",max:10}),fText("cel","Celular",{mode:"tel",ph:"7000-0000",max:9}))+
- fSel("perfil","Perfil del cliente",Object.keys(PERFILES),{help:"De este perfil depende el endeudamiento máximo."})+
+ fSel("perfil","Perfil del cliente",Object.keys(PERFILES),{})+
  fChips("zona","Zona donde vive el cliente",["Urbana","Rural"],{help:"Define el gasto familiar mínimo por persona: $145 urbana y $90 rural."})+
  grp("Antes de continuar")+fChips("dueno","¿El negocio es del cliente?",["Sí","No"])+
  (v("dueno")==="No"?'<div class="alert err">Si el negocio no es del cliente, la evaluación no procede.</div>':"")+
@@ -253,7 +253,7 @@ function step7(){return fGps("gpsNeg","Ubicación del negocio","Capture estando 
  grp("Fotos del negocio")+'<p class="help">Cada foto lleva un sello con GN, la fecha, la hora y la ubicación GPS del momento. Deben tomarse con la cámara en el negocio; las fotos de la galería no se aceptan.</p>'+fPhotos(["fExt","fInt"])+
  fChips("merSi","¿Proceden fotos de la mercadería?",["Sí","No"])+(v("merSi")==="Sí"?fPhotos(["fMer1","fMer2"]):"")+
  fDict("obsFotos","Comentarios sobre la visita",{opt:1});}
-var STEP_FN=[step1,step2,step3,step4,step5,step6,step7,stepS1,stepS2,stepS3,stepS4,stepS5,stepS6,stepS7];
+var STEP_FN=[step1,step2,step3,step6,step7,stepS1,stepS2,stepS3,stepS4,stepS5,stepS6,stepS7];
 // ---------- solicitud (formato «Solicitud de crédito de empresa y agropecuario / Conozca a su cliente») ----------
 var DEPTOS={"Ahuachapán":["Ahuachapán Norte","Ahuachapán Centro","Ahuachapán Sur"],"Cabañas":["Cabañas Este","Cabañas Oeste"],"Chalatenango":["Chalatenango Norte","Chalatenango Centro","Chalatenango Sur"],"Cuscatlán":["Cuscatlán Norte","Cuscatlán Sur"],"La Libertad":["La Libertad Norte","La Libertad Centro","La Libertad Oeste","La Libertad Este","La Libertad Costa","La Libertad Sur"],"La Paz":["La Paz Oeste","La Paz Centro","La Paz Este"],"La Unión":["La Unión Norte","La Unión Sur"],"Morazán":["Morazán Norte","Morazán Sur"],"San Miguel":["San Miguel Norte","San Miguel Centro","San Miguel Oeste"],"San Salvador":["San Salvador Norte","San Salvador Oeste","San Salvador Este","San Salvador Centro","San Salvador Sur"],"San Vicente":["San Vicente Norte","San Vicente Sur"],"Santa Ana":["Santa Ana Norte","Santa Ana Centro","Santa Ana Este","Santa Ana Oeste"],"Sonsonate":["Sonsonate Norte","Sonsonate Centro","Sonsonate Este","Sonsonate Oeste"],"Usulután":["Usulután Norte","Usulután Este","Usulután Oeste"]};
 var SI_NO=["Sí","No"];
@@ -280,7 +280,6 @@ function prefillSol(){var d=S.d;if(d._pref)return;d._pref=1;var r=calc(),s=r.sug
  pf("sIngPOrig",(d.giro||"")+(d.negNombre?": "+d.negNombre:""));if(r.mes>0){pf("sIngPDe",Math.round(r.mes));pf("sIngPA",Math.round(r.mes));}
  if(d.otrosSi==="Sí"){pf("sIng1Orig",d.otrosFuente);pf("sIng1De",d.otrosMonto);pf("sIng1A",d.otrosMonto);}
  pf("sTipoCred","Tarjeta de crédito");pf("sGarantia","Sin garantía");
- if(s.ok){pf("sMonto",s.limite);pf("sCuota",s.pm.toFixed(2));pf("hProducto",s.prod.p);pf("hMonto",s.limite);}
  pf("hFecha",hoyISO());pf("hVendedor",d.ejecutivo);pf("hNomTarj",sinTildes([w[0],w[nn]].filter(Boolean).join(" ")).toUpperCase().slice(0,26));pf("hTipoCli","Titular");
  pf("jLugarFecha","Zacatecoluca, "+fdt(new Date().toISOString()).slice(0,10));}
 function stepS1(){var e=edadDe("sFecNac");return fChips("sTram","Tipo de trámite",["Vinculación","Actualización","Otros"])+(v("sTram")==="Otros"?fText("sTramEsp","Especifique"):"")+
@@ -317,7 +316,7 @@ function stepS4(){var cas=v("sEstado")==="Casado(a)"||v("sEstado")==="U. libre";
   row(fText("sCAntig","Antigüedad del negocio o empleo",{opt:1}),fText("sCCargo","Cargo",{opt:1}))+fText("sCSueldo","Sueldo (US$)",{mode:"decimal",opt:1})+row(fText("sCTel","Teléfono fijo",{mode:"tel",opt:1}),fText("sCCel","Celular",{mode:"tel",opt:1}))+fText("sCCorreo","Correo electrónico",{type:"email",opt:1})+'</div>':"");}
 function stepS5(){var prods=["Clásica 1","Clásica 2","Clásica 3","Joven","Oro","Platinum","Infinite"];
  var h=grp("E. Datos del crédito")+fChips("sTipoCred","Tipo de crédito",["Decreciente","Rotativo","Tarjeta de crédito","Otros"])+fChips("sNuevoRec","Tipo del crédito",["Nuevo","Recurrente"])+
- row(fText("sMonto","Monto solicitado (US$)",{mode:"decimal"}),fText("sPlazo","Plazo",{opt:1}))+fText("sCuota","Cuota que puede pagar (US$)",{mode:"decimal",help:"Se llena con el pago mínimo estimado de la tarjeta sugerida."})+
+ row(fText("sMonto","Monto solicitado (US$)",{mode:"decimal"}),fText("sPlazo","Plazo",{opt:1}))+fText("sCuota","Cuota que puede pagar (US$)",{mode:"decimal"})+
  fChips("sFormaPago","Forma de pago",["Ventanilla","OID","Otras"],{opt:1})+fChips("sGarantia","Tipo de garantía",["Personal","Hipotecaria","Prendaria","Combinada","Sin garantía"])+fText("sGarOtra","Otras, especifique",{opt:1})+
  grp("H. Tarjeta de crédito")+row(fDate("hFecha","Fecha"),'<div class="f"><span class="lab">Código de entidad</span><div class="inp" style="display:flex;align-items:center;background:var(--soft)">'+COD_ENTIDAD+'</div><p class="help">Código fijo de la Caja.</p></div>')+fSel("hAgencia","Agencia",AGENCIAS)+row(fText("hVendedor","Vendedor"),fText("hSupervisor","Supervisor",{opt:1}))+
  fChips("hNuevo","¿Cliente nuevo?",SI_NO)+fText("hUnico","No. único",{opt:1})+fChips("hTipoCli","Tipo de cliente",["Titular","Codeudor"])+fChips("hEmpSF","¿Empleado del Sistema Fedecrédito?",SI_NO)+
@@ -356,7 +355,7 @@ function initSig(){var c=document.getElementById("sig");if(!c)return;var r=c.get
  document.getElementById("sigClear").addEventListener("click",function(){S.firma=null;var y=window.scrollY;render();window.scrollTo(0,y);});}
 function dirReq(e,p){req(e,[p+"Calle",p+"Col",p+"Dist",p+"Depto",p+"Muni",p+"Ref"]);}
 function duiFmt(e,k){if(v(k)&&!/^\d{8}-\d$/.test(v(k)))e[k]="Formato: 00000000-0.";}
-function validateSol(i,e,w){
+function validateSol(i,e,w){if(i>=3)i+=2;
  if(i===7){req(e,["sTram","sNom","sApe","sDui","sHomol","sDuiExp","sDuiVto","sNac","sLugNac","sFecNac","sProf","sEstado","sGenero"]);if(v("sTram")==="Otros")req(e,["sTramEsp"]);if(v("sNac")==="Otra")req(e,["sNacEsp"]);duiFmt(e,"sDui");
   if(v("sDuiVto")&&new Date(v("sDuiVto")+"T23:59:59")<new Date())e.sDuiVto="El DUI está vencido.";var a=edadDe("sFecNac");if(a!=null&&(a<18||a>70))e.sFecNac="La edad debe estar entre 18 y 70 años (tiene "+a+").";else if(a!=null&&a>60)w.push("El cliente tiene más de 60 años: según las reglas del scoring, es área gris y se analiza con mayor rigurosidad.");}
  if(i===8){dirReq(e,"sDir");req(e,["sProp","sTiempoRes","sCel1"]);if(v("sProp")&&v("sProp")!=="Propia")req(e,["sPropNom"]);}
@@ -448,7 +447,7 @@ function pageCss(folio){var f=String(folio||"").replace(/[^\w-]/g,""),st="font-f
 // ---------- validación ----------
 function req(e,keys){keys.forEach(function(k){if(!String(v(k)).trim())e[k]="Este dato es obligatorio.";});}
 function duiCheck(x){var d=x.replace(/\D/g,"");if(d.length!==9)return false;var s=0;for(var i=0;i<8;i++)s+=(+d[i])*(9-i);return ((10-(s%10))%10)===+d[8];}
-function validate(i){var e={},w=[];
+function validate(i){var i0=i;if(i>=3)i+=2;var e={},w=[];
  if(i===0){req(e,["nombre","dui","cel","perfil","zona","dueno","negMes","negAnio"]);
   var t=antig();if(t!=null){if(t<0)e.negAnio="La fecha no puede ser futura.";else if(t<ANTIG_MIN)e.negAnio="El negocio debe tener al menos 1 año (tiene "+antigTxt(t)+"). La evaluación no procede.";else S.d.q1="Desde "+v("negMes")+" de "+v("negAnio")+" ("+antigTxt(t)+")";}if(v("dueno")==="No")e.dueno="Si el negocio no es del cliente, la evaluación no procede.";
   if(v("dui")&&!/^\d{8}-\d$/.test(v("dui")))e.dui="Formato: 00000000-0.";else if(v("dui")&&!duiCheck(v("dui")))w.push("Revise el DUI: el dígito verificador no coincide.");
@@ -461,14 +460,13 @@ function validate(i){var e={},w=[];
  if(i===2){req(e,["personas","otrosSi"]);var p=int("personas");if(String(v("personas")).trim()&&(p<1||p>20))e.personas="De 1 a 20 personas.";
   if(v("otrosSi")==="Sí"){req(e,["otrosMonto","otrosFuente"]);}
   var r=calc();if(!e.personas&&r.gDecl<r.gMin)w.push("El gasto declarado ("+money(r.gDecl)+") es menor que el mínimo para "+r.personas+(r.personas===1?" persona":" personas")+" ("+money(r.gMin)+"). Se aplicará el mínimo.");}
- if(i===3){req(e,["cuotasSi"]);if(v("cuotasSi")==="Sí"){for(var j=1;j<=(int("nCuotas")||1);j++){req(e,["ci"+j,"ct"+j,"cq"+j]);if(String(v("cq"+j)).trim()&&num("cq"+j)<=0)e["cq"+j]="La cuota debe ser mayor que cero.";}}}
  if(i===5){req(e,["q2","q3","q4","q6","q7","q8","q9","q10","q11","q12","q13"]);if(v("q4")==="Cuenta con socios")req(e,["q5"]);if(v("q9")==="Sí")req(e,["q9d"]);if(v("q10")==="Sí")req(e,["q10d"]);if(v("q11")==="Sí")req(e,["q11d"]);}
  if(i===6){req(e,["merSi"]);if(!(S.d.gpsNeg&&S.d.gpsNeg.lat))e.gpsNeg=S.errors.gpsNeg||"Capture la ubicación del negocio.";
   ["fExt","fInt"].concat(v("merSi")==="Sí"?["fMer1","fMer2"]:[]).forEach(function(k){if(!S.photos[k])e["ph_"+k]="Falta la foto.";});}
- validateSol(i,e,w);
+ validateSol(i0,e,w);
  return {e:e,w:w};}
 // ---------- vistas ----------
-function lastStep(){return S.review||calc().sug.ok?LAST:4;}
+function lastStep(){return LAST;}
 function headerHTML(title,sub,progress){var bar="";if(progress){var n=lastStep()+1;bar=(S.review?'<div class="bar nav">'+STEPS.map(function(t,k){return '<button type="button" data-goto="'+k+'" class="'+(k<=S.step?"on":"")+(k===S.step?" cur":"")+'" aria-label="Ir al paso '+(k+1)+': '+esc(t)+'"><span></span></button>';}).join("")+'</div>':'<div class="bar">'+STEPS.slice(0,n).map(function(_,k){return '<div class="'+(k<=S.step?"on":"")+'"></div>';}).join("")+'</div>')+'<span style="font-size:14px">Paso '+(S.step+1)+' de '+n+': '+esc(STEPS[S.step])+'</span>';}
  return '<header class="top"><div class="toprow"><div style="display:flex;flex-direction:column;gap:2px"><span class="ttl">'+esc(title)+'</span><span class="sub">'+esc(sub)+'</span></div>'+(S.view!=="home"&&S.view!=="done"?'<button class="iconbtn" id="goHome" aria-label="Volver al inicio">×</button>':"")+'</div>'+bar+'</header>';}
 function verEjemplo(tipo){var d=JSON.parse(JSON.stringify(EJEMPLO));if(tipo==="no")d.gAli="900";var keep=S.d;S.d=d;if(tipo==="sol")prefillSol();var r=calc();S.d=keep;
@@ -477,9 +475,9 @@ function verEjemplo(tipo){var d=JSON.parse(JSON.stringify(EJEMPLO));if(tipo==="n
 function fitPreview(){var fr=document.getElementById("pv"),w=document.getElementById("pvw");if(!fr||!w)return;var sc=Math.min(1,w.clientWidth/816);
  var h=816;try{h=fr.contentDocument.documentElement.scrollHeight;}catch(e){}fr.style.height=h+"px";fr.style.transform="scale("+sc+")";w.style.height=Math.ceil(h*sc)+"px";}
 function render(){var app=document.getElementById("app");
- if(S.view==="preview"){app.innerHTML=headerHTML("Hoja para imprimir",{si:"Ejemplo: evaluación de cliente que cumple",no:"Ejemplo: evaluación de cliente que no cumple",sol:"Ejemplo: solicitud"}[S.preview.tipo],false)+'<main><div class="alert info">Así se ve la hoja que se descarga al terminar una evaluación. Los datos son ficticios.</div>'+
+ if(S.view==="preview"){app.innerHTML=headerHTML("Hoja para imprimir",{si:"Ejemplo: evaluación",sol:"Ejemplo: solicitud"}[S.preview.tipo],false)+'<main><div class="alert info">Así se ve la hoja que se descarga al terminar una evaluación. Los datos son ficticios.</div>'+
    '<div class="row2"><button class="btn2" id="pvBack">Volver a la revisión</button><button class="btn2" id="pvDl">Descargar ejemplo</button></div>'+
-   '<div class="chips">'+[["pvSi","si","Evaluación: cumple"],["pvNo","no","Evaluación: no cumple"],["pvSol","sol","Solicitud"]].map(function(x){return '<button class="btn2" id="'+x[0]+'"'+(S.preview.tipo===x[1]?' style="background:var(--pri-soft)"':"")+'>'+x[2]+'</button>';}).join("")+'</div>'+
+   '<div class="chips">'+[["pvSi","si","Evaluación"],["pvSol","sol","Solicitud"]].map(function(x){return '<button class="btn2" id="'+x[0]+'"'+(S.preview.tipo===x[1]?' style="background:var(--pri-soft)"':"")+'>'+x[2]+'</button>';}).join("")+'</div>'+
    '<div id="pvw" style="width:100%;overflow:hidden;border:1.5px solid var(--line2);border-radius:12px;background:#E9ECEB"><iframe id="pv" title="Vista previa de la hoja" style="width:816px;border:0;transform-origin:0 0;display:block;background:#E9ECEB"></iframe></div></main>';
   var fr=document.getElementById("pv");fr.onload=fitPreview;fr.srcdoc=S.preview.html;return;}
  if(S.view==="home"){var dr=loadDraft();
@@ -490,21 +488,21 @@ function render(){var app=document.getElementById("app");
    '<button class="btn1" id="new">Nueva evaluación</button>'+'<button class="btn2" id="demo">Evaluación con datos de ejemplo</button>'+'<button class="btn2" id="review">Revisar pantallas sin llenar</button>'+(dr&&dr.d&&Object.keys(dr.d).length?'<button class="btn2" id="resume">Continuar evaluación sin terminar</button>':"")+
    '<p class="help" style="text-align:center;margin-top:auto;padding-top:24px">Deysi Arévalo de Suria</p></main>';
   return;}
- if(S.view==="done"){var hasSol=current&&current.r.sug.ok,dl=S.dl||{};
+ if(S.view==="done"){var hasSol=!!current,dl=S.dl||{};
   function mk(id,lbl,on,pri){return '<button class="'+(pri?"btn1":"btn2")+'" id="'+id+'">'+(on?"✓ ":"")+esc(lbl)+'</button>';}
   app.innerHTML=headerHTML("Evaluación lista","Folio "+S.folio,false)+'<main><div class="alert ok" style="font-size:16px"><strong>Listo.</strong> La evaluación con folio '+esc(S.folio)+' está lista para descargar.</div>'+
    (S.downloaded?'<div class="alert info">Ya descargó la información. Puede descargarla otra vez si la necesita. Esta pantalla se queda abierta hasta que toque «Nueva evaluación».</div>':'<div class="alert warn">Descargue la información antes de empezar otra evaluación. La evaluación queda guardada en este teléfono hasta que toque «Nueva evaluación».</div>')+
    (hasSol?mk("dlTodo","Descargar toda la información",dl.todo,true)+'<p class="help">Baja la evaluación y la solicitud juntas en un solo archivo.</p>':"")+
    mk("dl","Descargar hoja de evaluación",dl.ev,!hasSol)+(hasSol?mk("dlSol","Descargar solicitud",dl.sol,false):"")+
    '<p class="help">Se descarga un archivo para imprimir en hojas tamaño carta. En Android queda en Descargas; en iPhone, en la app Archivos. En la computadora, ábralo e imprímalo con Ctrl + P.</p><button class="btn2" id="newEval">Nueva evaluación</button></main>';return;}
- var last=lastStep();if(S.step>=7)prefillSol();
+ var last=lastStep();if(S.step>=5)prefillSol();
  var html=headerHTML(S.review?"Revisión de pantallas":"Evaluación de tarjeta",S.review?"Toque la barra para ir a cualquier paso":(S.folio?"Folio "+S.folio:"El folio se asigna al guardar"),true)+'<main><h1>'+esc(TITLES[S.step])+'</h1>'+(S.review?'<div class="alert info"><strong>Modo revisión.</strong> Puede pasar entre pantallas sin llenar los datos. No se valida, no se guarda ni se descarga nada.<div class="chips" style="margin-top:10px"><button type="button" class="btn2" id="pvOpen">Ver hoja para imprimir</button></div></div>':"");
  var ne=Object.keys(S.errors).length;if(ne)html+='<div class="alert err" role="alert">Revise '+ne+(ne===1?" dato marcado":" datos marcados")+' en rojo.</div>';
  S.warns.forEach(function(w){html+='<div class="alert warn">'+esc(w)+'</div>';});
- var nextTxt=S.review?(S.step===LAST?"Terminar revisión":"Siguiente"):S.step===4?(last===4?"Terminar y guardar":"Continuar con la entrevista"):(S.step===last?"Guardar evaluación":"Siguiente");
+ var nextTxt=S.review?(S.step===LAST?"Terminar revisión":"Siguiente"):(S.step===last?"Guardar evaluación":"Siguiente");
  html+=STEP_FN[S.step]()+'</main><footer class="bot">'+(S.step>0?'<button class="btn2" id="back">Atrás</button>':"")+'<button class="btn1" id="next">'+nextTxt+'</button></footer>';
  app.innerHTML=html;if(document.getElementById("sig"))initSig();}
-function refreshCalc(){var b=document.getElementById("calcBox");if(!b)return;var tmp=document.createElement("div");tmp.innerHTML=[null,boxNegocio,boxHogar,function(){return step4().slice(step4().lastIndexOf('<div class="calc"'));}][S.step]();b.replaceWith(tmp.firstChild);}
+function refreshCalc(){var b=document.getElementById("calcBox");if(!b)return;var tmp=document.createElement("div");tmp.innerHTML=[null,boxNegocio,boxHogar][S.step]();b.replaceWith(tmp.firstChild);}
 // ---------- dictado ----------
 function markMic(){Array.prototype.forEach.call(document.querySelectorAll("[data-mic]"),function(b){var k=b.getAttribute("data-mic");b.className="mic"+(recKey===k?" on":"");b.innerHTML=micTxt(k);});}
 function dictar(k,lang){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -624,7 +622,7 @@ function idb(cb){try{var q=indexedDB.open("tc_eval",1);q.onupgradeneeded=functio
 function guardarEval(){var o={rec:current,dl:S.dl||{}};idb(function(db){if(!db)return;try{db.transaction("k","readwrite").objectStore("k").put(o,"eval");}catch(e){}});}
 function borrarEval(){idb(function(db){if(!db)return;try{db.transaction("k","readwrite").objectStore("k").delete("eval");}catch(e){}});}
 function leerEval(cb){idb(function(db){if(!db)return cb(null);try{var q=db.transaction("k").objectStore("k").get("eval");q.onsuccess=function(){cb(q.result||null);};q.onerror=function(){cb(null);};}catch(e){cb(null);}});}
-function todoBajado(){var dl=S.dl||{},hasSol=current&&current.r.sug.ok;return !!(dl.todo||(dl.ev&&(!hasSol||dl.sol)));}
+function todoBajado(){var dl=S.dl||{},hasSol=!!current;return !!(dl.todo||(dl.ev&&(!hasSol||dl.sol)));}
 // ---------- hoja para imprimir ----------
 function bajar(html,nombre){var url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
  var a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();
@@ -654,20 +652,19 @@ function printable(rec){var d=rec.d,r=rec.r,s=r.sug,ph=rec._photos||{};
  function tbl(head,rows,tot,nfrom){if(nfrom==null)nfrom=head.length-1;return '<table><thead><tr>'+head.map(function(h,i){return '<th'+(i>=nfrom?' class="n"':"")+'>'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(rw,j){return '<tr'+(tot&&j===rows.length-1?' class="tot"':"")+'>'+rw.map(function(c,i){return '<td'+(i>=nfrom?' class="n"':"")+'>'+esc(c)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';}
  function head(t,n,tot){return '<div class="pg"><div class="hd"><div style="display:flex;flex-direction:column;gap:6px"><img class="logo" src="'+LOGO+'" alt="Caja de Crédito de Zacatecoluca"><h1>'+esc(t)+'</h1></div><div class="meta"><b>Folio</b><span>'+esc(rec.folio)+'</span><b>Fecha</b><span>'+esc(fdt(rec.creado))+'</span><b>Ejecutivo</b><span>'+esc(d.ejecutivo||"")+'</span></div></div><main>';}
  function foot(){return '</main></div>';}
- var g=null;GIROS.forEach(function(x){if(x.n===d.giro)g=x;});var conEnt=!!s.ok;var tot=conEnt?2:1;
+ var g=null;GIROS.forEach(function(x){if(x.n===d.giro)g=x;});var conEnt=true;var tot=conEnt?2:1;
  var p1=head("Evaluación de tarjeta de crédito en campo",1,tot)+
   sec("1. Datos del cliente",grid([bx("Nombre del cliente",d.nombre,2),bx("DUI",d.dui),bx("Celular",d.cel),bx("Perfil",d.perfil),bx("Zona donde vive",d.zona),bx("Negocio",(d.negNombre||"—")+(d.q1?" · "+d.q1.toLowerCase():"")),bx("Giro (margen neto)",(d.giro||"")+(g?" ("+pct(g.m)+")":""))]))+
   sec("2. Ventas e ingreso del negocio",tbl(["Tipo de día","Venta por día","Días por semana","Venta semanal"],[["Bueno",money(num("vb")),String(int("db")),money(num("vb")*int("db"))],["Regular",money(num("vr")),String(int("dr")),money(num("vr")*int("dr"))],["Malo",money(num("vm")),String(int("dm")),money(num("vm")*int("dm"))],["Ventas semanales","","",money(r.semana)],["Ventas mensuales (× 4.3) → se traslada a Manager","","",money(r.mes)],["Ingreso del negocio (× "+pct(r.margen)+")","","",money(r.negocio)]],true,1))+
-  sec("3. Hogar",grid([bx("Personas en el hogar",String(r.personas))].concat(RUBROS.slice(0,3).map(function(x){return bx(x[1].replace(/ \(.*\)/,""),money(num(x[0])));})).concat([bx(RUBROS[3][1],money(num(RUBROS[3][0])))]).concat([bx("Otros ingresos: fuente",d.otrosSi==="Sí"?(d.otrosFuente||""):"No aplica",3)]))+tbl(["Concepto","Monto"],[["Gasto declarado",money(r.gDecl)],["Gasto mínimo ("+r.personas+" personas × "+money0(r.gMinPer)+", zona "+(d.zona||"").toLowerCase()+")",money(r.gMin)],["Gasto familiar aplicado (el mayor) → se traslada a Manager",money(r.gasto)],["Otros ingresos del hogar → se traslada a Manager",money(r.otros)]]))+
-  sec("4. Cuotas actuales",r.lista.length?tbl(["Institución","Tipo","Cuota mensual"],r.lista.map(function(c){return [c.inst,c.tipo,money(c.cuota)];}).concat([["Total de cuotas","",money(r.cuotas)]]),true):'<div class="box"><p>El cliente no paga cuotas de otros créditos o tarjetas.</p></div>');
+  sec("3. Hogar",grid([bx("Personas en el hogar",String(r.personas))].concat(RUBROS.slice(0,3).map(function(x){return bx(x[1].replace(/ \(.*\)/,""),money(num(x[0])));})).concat([bx(RUBROS[3][1],money(num(RUBROS[3][0])))]).concat([bx("Otros ingresos: fuente",d.otrosSi==="Sí"?(d.otrosFuente||""):"No aplica",3)]))+tbl(["Concepto","Monto"],[["Gasto declarado",money(r.gDecl)],["Gasto mínimo ("+r.personas+" personas × "+money0(r.gMinPer)+", zona "+(d.zona||"").toLowerCase()+")",money(r.gMin)],["Gasto familiar aplicado (el mayor) → se traslada a Manager",money(r.gasto)],["Otros ingresos del hogar → se traslada a Manager",money(r.otros)]]));
  if(!conEnt)return wrapDoc(p1+foot());
  var Q=[["¿Desde cuándo posee el negocio?","q1"],["¿Cuántos años de experiencia tiene en el rubro?","q2"],["¿Cuánto tiempo tiene de tener el negocio en esta ubicación?","q3"],["¿Es el propietario único o cuenta con socios?","q4"],["¿Cómo distribuyen las utilidades?","q5"],["¿Dispone de personal que le ayude en la gestión del negocio?","q6"],["¿Cuántos empleados tiene?","q7"],["¿Cuál es su horario laboral como propietario?","q8"],["¿Dispone de otros negocios?","q9","q9d"],["¿Recibe remesas familiares u otros ingresos adicionales?","q10","q10d"],["¿Cuenta con algún tipo de registro o documentación fiscal del negocio?","q11","q11d"],["¿El local es propio, alquilado, financiado, promesa de venta, familiar u otro?","q12"],["¿Qué expectativas o planes de crecimiento tiene para el negocio en el próximo año?","q13"]];
  var ent=Q.filter(function(q){return q[1]!=="q5"||d.q4==="Cuenta con socios";}).map(function(q){var a=d[q[1]]||"";if(q[2]&&d[q[2]])a+=". "+d[q[2]];return '<div class="qa"><span class="q">'+esc(q[0])+'</span><span class="a">'+esc(a)+'</span></div>';}).join("");
  var gp=d.gpsNeg;var fotos=["fExt","fInt","fMer1","fMer2"].filter(function(k){return ph[k];}).map(function(k){return '<figure><div class="ph"><img src="'+ph[k].src+'" alt="'+esc(PHOTO_LABELS[k])+'"></div><figcaption><b>'+esc(PHOTO_LABELS[k])+'</b><span>'+esc(fdt(ph[k].at))+(ph[k].pos?" · GPS "+ph[k].pos.lat.toFixed(5)+", "+ph[k].pos.lng.toFixed(5):"")+'</span></figcaption></figure>';}).join("");
  // la hoja corre seguida: cada sección pasa entera a la página siguiente cuando no cabe
- var p2=sec("5. Entrevista al cliente",'<div class="box">'+ent+(d.obs?'<div class="qa"><span class="q">Observaciones del ejecutivo</span><span class="a">'+esc(d.obs)+'</span></div>':"")+'</div>')+
-  sec("6. Ubicación del negocio",(gp&&gp.mapa?'<div class="mapa"><img src="'+gp.mapa+'" alt="Mapa de la ubicación del negocio"></div>':"")+grid([bx("Coordenadas",gp&&gp.lat?gp.lat.toFixed(6)+", "+gp.lng.toFixed(6):"No disponible",2),bx("Precisión",gp&&gp.acc?"± "+gp.acc+" m":""),bx("Capturada",gp?fdt(gp.at):""),bx("Ver en el mapa",gp&&gp.lat?"https://www.google.com/maps?q="+gp.lat.toFixed(6)+","+gp.lng.toFixed(6):"",4)]))+
-  sec("7. Fotos del negocio",(fotos?'<div class="photos">'+fotos+'</div>':'<div class="box"><p>Sin fotos.</p></div>')+(d.obsFotos?'<div class="box"><p><b>Comentarios sobre la visita:</b> '+esc(d.obsFotos)+'</p></div>':""))+foot();
+ var p2=sec("4. Entrevista al cliente",'<div class="box">'+ent+(d.obs?'<div class="qa"><span class="q">Observaciones del ejecutivo</span><span class="a">'+esc(d.obs)+'</span></div>':"")+'</div>')+
+  sec("5. Ubicación del negocio",(gp&&gp.mapa?'<div class="mapa"><img src="'+gp.mapa+'" alt="Mapa de la ubicación del negocio"></div>':"")+grid([bx("Coordenadas",gp&&gp.lat?gp.lat.toFixed(6)+", "+gp.lng.toFixed(6):"No disponible",2),bx("Precisión",gp&&gp.acc?"± "+gp.acc+" m":""),bx("Capturada",gp?fdt(gp.at):""),bx("Ver en el mapa",gp&&gp.lat?"https://www.google.com/maps?q="+gp.lat.toFixed(6)+","+gp.lng.toFixed(6):"",4)]))+
+  sec("6. Fotos del negocio",(fotos?'<div class="photos">'+fotos+'</div>':'<div class="box"><p>Sin fotos.</p></div>')+(d.obsFotos?'<div class="box"><p><b>Comentarios sobre la visita:</b> '+esc(d.obsFotos)+'</p></div>':""))+foot();
  return wrapDoc(p1+p2);
  function wrapDoc(body){var css=pageCss(rec.folio)+'html,body{margin:0;background:#fff}body{font-family:"IBM Plex Sans",Arial,sans-serif;color:#141A17}.pg{display:flex;flex-direction:column;gap:6px;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}'+
   '.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:8px;border-bottom:3px solid #0B5D3B}.hd h1{margin:0;font-size:21px;color:#0B5D3B}.logo{height:46px;width:auto;max-width:none;display:block;align-self:flex-start;object-fit:contain}.meta{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:1px;font-size:13px}'+
